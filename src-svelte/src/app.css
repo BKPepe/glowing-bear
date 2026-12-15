@@ -1598,6 +1598,16 @@
   --gb-cob-default: #eff1f5;
 }
 
+/* A pastel accent stays under 4.5 for white text even when it is darkened. These themes
+   keep the accent on their buttons and put the background color on it as text. */
+[data-theme="base16-default"], [data-theme="base16-mocha"], [data-theme="cendre"],
+[data-theme="catppuccin-mocha"], [data-theme="catppuccin-macchiato"], [data-theme="catppuccin-frappe"] {
+  --gb-accent-strong: var(--gb-accent);
+  --gb-accent-strong-hover: var(--gb-accent-hover);
+  --gb-on-accent: var(--gb-bg);
+  --gb-accent-mark: rgb(255 255 255 / 0.3);
+}
+
  @theme {
   --color-bg: var(--gb-bg);
   --color-surface: var(--gb-surface);
@@ -1610,8 +1620,10 @@
   --color-accent-hover: var(--gb-accent-hover);
   /* A deeper accent, for a surface that carries text of its own on it. White text on
      --gb-accent measures 3.3 in the dark palette; mixing 20% black lifts it to 4.9. */
-  --color-accent-strong: color-mix(in oklab, var(--gb-accent) 80%, #000000);
-  --color-accent-strong-hover: color-mix(in oklab, var(--gb-accent) 68%, #000000);
+  --color-accent-strong: var(--gb-accent-strong, color-mix(in oklab, var(--gb-accent) 80%, #000000));
+  --color-accent-strong-hover: var(--gb-accent-strong-hover, color-mix(in oklab, var(--gb-accent) 68%, #000000));
+  /* The text on an accent-strong surface */
+  --color-on-accent: var(--gb-on-accent, #ffffff);
   --color-danger: var(--gb-danger);
   --color-success: var(--gb-success);
   --color-warning: var(--gb-warning);
@@ -1848,9 +1860,9 @@
   }
 
   /* On the accent row the amber tint vanishes into the blue, so the match sits in a
-     darkened chip and underlines with its own colour. */
+     darkened chip and underlines with its own colour. Under dark text the chip lightens. */
   .buffer-search-item-active mark {
-    background: rgb(0 0 0 / 0.22);
+    background: var(--gb-accent-mark, rgb(0 0 0 / 0.22));
     text-decoration-color: currentColor;
   }
   .container-inline {

@@ -365,7 +365,7 @@
                 type="button"
                 onclick={handleNotificationPermission}
                 data-testid="request-notification-permission-button"
-                class="px-3 py-1.5 bg-accent-strong hover:bg-accent-strong-hover text-white text-sm rounded transition-colors"
+                class="px-3 py-1.5 bg-accent-strong hover:bg-accent-strong-hover text-on-accent text-sm rounded transition-colors"
               >
                 <Bell size={16} class="inline-block mr-1" />
                 Request Notification Permission
@@ -451,7 +451,7 @@
         type="button"
         popovertarget="settings-modal"
         popovertargetaction="hide"
-        class="px-4 py-1.5 bg-accent-strong hover:bg-accent-strong-hover text-white text-sm rounded transition-colors"
+        class="px-4 py-1.5 bg-accent-strong hover:bg-accent-strong-hover text-on-accent text-sm rounded transition-colors"
       >
         <Check size={16} class="inline-block mr-1" />
         Done

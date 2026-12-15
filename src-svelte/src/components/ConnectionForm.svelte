@@ -446,7 +446,7 @@
           data-testid="connect-button"
           type="submit"
           disabled={$connectionState.status === 'connecting' || hostInvalid}
-          class="w-full px-4 py-2 bg-accent-strong hover:bg-accent-strong-hover disabled:opacity-50 disabled:cursor-not-allowed text-white font-medium rounded transition-colors btn-glow"
+          class="w-full px-4 py-2 bg-accent-strong hover:bg-accent-strong-hover disabled:opacity-50 disabled:cursor-not-allowed text-on-accent font-medium rounded transition-colors btn-glow"
         >
           {#if $connectionState.status === 'connecting'}
             <Loader2 size={16} class="inline-block mr-1 animate-spin" />

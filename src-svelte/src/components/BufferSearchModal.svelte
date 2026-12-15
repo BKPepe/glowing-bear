@@ -291,18 +291,18 @@
               {group.number}
             </span>
             <div class="min-w-0 flex-1">
-              <div class="buffer-search-shortname text-base font-bold truncate {isActive ? 'text-white' : 'text-text'}">
+              <div class="buffer-search-shortname text-base font-bold truncate {isActive ? 'text-on-accent' : 'text-text'}">
                 {#each splitQueryMatches(shortName, searchNeedle) as piece, i (i)}
                   {#if piece.hit}<mark>{piece.text}</mark>{:else}{piece.text}{/if}
                 {/each}
               </div>
-              <div class="buffer-search-fullname text-sm truncate {isActive ? 'text-white' : 'text-text-secondary'}">
+              <div class="buffer-search-fullname text-sm truncate {isActive ? 'text-on-accent' : 'text-text-secondary'}">
                 {#each splitQueryMatches(fullName, searchNeedle) as piece, i (i)}
                   {#if piece.hit}<mark>{piece.text}</mark>{:else}{piece.text}{/if}
                 {/each}
               </div>
               {#if topic}
-                <div class="buffer-search-topic font-mono text-sm truncate {isActive ? 'text-white' : 'text-text-secondary'}" data-testid="buffer-search-topic">
+                <div class="buffer-search-topic font-mono text-sm truncate {isActive ? 'text-on-accent' : 'text-text-secondary'}" data-testid="buffer-search-topic">
                   <span class="sr-only">Channel topic: </span>
                   {#if topic.lead}<span>{CUT_MARKER} </span>{/if}
                   {#each splitQueryMatches(topic.text, searchNeedle) as piece, i (i)}
@@ -319,7 +319,7 @@
               {notice}
             </span>
           {:else if notice > 0}
-            <span class="buffer-search-badge unread-badge absolute right-3 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-xs font-bold rounded {isActive ? 'bg-white/20 text-white' : 'bg-text-secondary/20 text-text'}">
+            <span class="buffer-search-badge unread-badge absolute right-3 top-1/2 -translate-y-1/2 px-1.5 py-0.5 text-xs font-bold rounded {isActive ? 'bg-white/20 text-on-accent' : 'bg-text-secondary/20 text-text'}">
               {notice}
             </span>
           {/if}
